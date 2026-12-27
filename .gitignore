@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+.eggs/
+dist/
+build/
+
+# Virtual environments
+airflow_env/
+airflow_venv/
+.venv/
+venv/
+env/
+
+# Airflow runtime (regenerate locally)
+airflow/airflow.db
+airflow/airflow.db-journal
+# Logs — nothing under airflow/logs/ is committed except .gitkeep
+airflow/logs/**
+!airflow/logs/.gitkeep
+airflow/airflow-webserver.pid
+airflow/airflow-scheduler.pid
+airflow/standalone_admin_password.txt
+
+# Optional local overrides (uncomment if you use secrets here)
+# airflow/airflow.cfg
+# airflow/webserver_config.py
+
+# IDE / OS
+.idea/
+*.swp
+.DS_Store
+Thumbs.db

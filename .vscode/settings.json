@@ -1,0 +1,12 @@
+{
+  "files.exclude": {
+    "**/airflow_env/lib": true,
+    "**/airflow_env/lib64": true,
+    "**/airflow_venv": true
+  },
+  "search.exclude": {
+    "**/airflow_env": true,
+    "**/airflow_venv": true,
+    "**/airflow/logs": true
+  }
+}
