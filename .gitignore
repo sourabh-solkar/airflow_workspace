@@ -16,6 +16,9 @@ airflow_venv/
 venv/
 env/
 
+# Warehouse sim runtime state
+warehouse/config/inventory_state.json
+
 # Airflow runtime (regenerate locally)
 airflow/airflow.db
 airflow/airflow.db-journal

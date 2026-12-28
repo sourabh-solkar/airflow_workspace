@@ -1,5 +1,7 @@
 # Airflow workspace (clean layout)
 
+Concepts (why Airflow, when to use it, alternatives): **[AIRFLOW.md](AIRFLOW.md)**
+
 ## What’s in this folder
 
 ```text

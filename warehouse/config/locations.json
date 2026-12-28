@@ -1,0 +1,138 @@
+{
+  "world": "warehouse_world",
+  "robot_model": "warehouse_amr",
+  "robot_spawn": {
+    "x": -16.0,
+    "y": 0.0,
+    "z": 0.12,
+    "yaw": 0
+  },
+  "fork_offset_m": 0.55,
+  "carry_height_m": 0.38,
+  "zones": {
+    "dock_inbound": {
+      "x": -22.5,
+      "y": 0,
+      "z": 0,
+      "yaw": 0
+    },
+    "staging_pick": {
+      "x": -20.0,
+      "y": -6,
+      "z": 0,
+      "yaw": 0
+    },
+    "staging_pack": {
+      "x": -20.0,
+      "y": 6,
+      "z": 0,
+      "yaw": 0
+    }
+  },
+  "put_slots": {
+    "put_slot_a": {
+      "x": -20.0,
+      "y": -10.0,
+      "z": 0.15,
+      "yaw": 0
+    },
+    "put_slot_b": {
+      "x": -20.0,
+      "y": 10.0,
+      "z": 0.15,
+      "yaw": 0
+    },
+    "put_slot_c": {
+      "x": -18.0,
+      "y": 0.0,
+      "z": 0.15,
+      "yaw": 0
+    }
+  },
+  "inventory": {
+    "inv_0": {
+      "sku": "SKU-A",
+      "x": -7.699999999999999,
+      "y": -6.950000000000001,
+      "status": "at_rack",
+      "slot": null
+    },
+    "inv_1": {
+      "sku": "SKU-B",
+      "x": -7.0,
+      "y": -8.65,
+      "status": "at_rack",
+      "slot": null
+    },
+    "inv_2": {
+      "sku": "SKU-C",
+      "x": -5.6,
+      "y": -6.950000000000001,
+      "status": "at_rack",
+      "slot": null
+    },
+    "inv_3": {
+      "sku": "SKU-A",
+      "x": -4.9,
+      "y": -8.65,
+      "status": "at_rack",
+      "slot": null
+    },
+    "inv_4": {
+      "sku": "SKU-B",
+      "x": -3.4999999999999996,
+      "y": -6.950000000000001,
+      "status": "at_rack",
+      "slot": null
+    },
+    "inv_5": {
+      "sku": "SKU-C",
+      "x": -2.7999999999999994,
+      "y": -8.65,
+      "status": "at_rack",
+      "slot": null
+    },
+    "inv_6": {
+      "sku": "SKU-A",
+      "x": -1.399999999999999,
+      "y": -6.950000000000001,
+      "status": "at_rack",
+      "slot": null
+    },
+    "inv_7": {
+      "sku": "SKU-B",
+      "x": -0.699999999999999,
+      "y": -8.65,
+      "status": "at_rack",
+      "slot": null
+    },
+    "inv_8": {
+      "sku": "SKU-C",
+      "x": 0.7000000000000007,
+      "y": -6.950000000000001,
+      "status": "at_rack",
+      "slot": null
+    },
+    "inv_9": {
+      "sku": "SKU-A",
+      "x": 1.4000000000000008,
+      "y": -8.65,
+      "status": "at_rack",
+      "slot": null
+    },
+    "inv_10": {
+      "sku": "SKU-B",
+      "x": 2.8000000000000003,
+      "y": -6.950000000000001,
+      "status": "at_rack",
+      "slot": null
+    },
+    "inv_11": {
+      "sku": "SKU-C",
+      "x": 3.5000000000000004,
+      "y": -8.65,
+      "status": "at_rack",
+      "slot": null
+    }
+  }
+}

@@ -1,0 +1,1541 @@
+<?xml version="1.0" ?>
+<sdf version="1.6">
+  <world name="warehouse_world">
+    <gravity>0 0 -9.8066</gravity>
+    <physics type="ode">
+      <max_step_size>0.004</max_step_size>
+      <real_time_factor>1</real_time_factor>
+      <real_time_update_rate>250</real_time_update_rate>
+    </physics>
+    <scene>
+      <ambient>0.45 0.45 0.5 1</ambient>
+      <background>0.25 0.28 0.32 1</background>
+      <shadows>true</shadows>
+    </scene>
+    <light type="directional" name="sun">
+      <cast_shadows>true</cast_shadows>
+      <pose>0 0 20 0.3 0.4 0</pose>
+      <diffuse>0.9 0.9 0.88 1</diffuse>
+      <specular>0.2 0.2 0.2 1</specular>
+      <direction>-0.3 -0.4 -1</direction>
+    </light>
+
+    <model name="warehouse_floor">
+      <static>true</static>
+      <link name="link">
+        <collision name="floor">
+          <geometry><plane><normal>0 0 1</normal><size>48.0 36.0</size></plane></geometry>
+        </collision>
+        <visual name="floor">
+          <geometry><plane><normal>0 0 1</normal><size>48.0 36.0</size></plane></geometry>
+          <material><ambient>0.35 0.35 0.38 1</ambient></material>
+        </visual>
+      </link>
+    </model>
+    <model name="wall_north">
+      <static>true</static>
+      <pose>0 18.1 2.0 0 0 0</pose>
+      <link name="link">
+      <collision name="wall_col">
+        <geometry><box><size>48.4 0.2 4.0</size></box></geometry>
+      </collision>
+      <visual name="wall_vis">
+        <geometry><box><size>48.4 0.2 4.0</size></box></geometry>
+        <material><ambient>0.6 0.6 0.65 1</ambient></material>
+      </visual>
+
+      </link>
+    </model>
+
+    <model name="wall_south">
+      <static>true</static>
+      <pose>0 -18.1 2.0 0 0 0</pose>
+      <link name="link">
+      <collision name="wall_col">
+        <geometry><box><size>48.4 0.2 4.0</size></box></geometry>
+      </collision>
+      <visual name="wall_vis">
+        <geometry><box><size>48.4 0.2 4.0</size></box></geometry>
+        <material><ambient>0.6 0.6 0.65 1</ambient></material>
+      </visual>
+
+      </link>
+    </model>
+
+    <model name="wall_east">
+      <static>true</static>
+      <pose>24.1 0 2.0 0 0 0</pose>
+      <link name="link">
+      <collision name="wall_col">
+        <geometry><box><size>0.2 36.0 4.0</size></box></geometry>
+      </collision>
+      <visual name="wall_vis">
+        <geometry><box><size>0.2 36.0 4.0</size></box></geometry>
+        <material><ambient>0.6 0.6 0.65 1</ambient></material>
+      </visual>
+
+      </link>
+    </model>
+
+    <model name="wall_west">
+      <static>true</static>
+      <pose>-24.1 0 2.0 0 0 0</pose>
+      <link name="link">
+      <collision name="wall_col">
+        <geometry><box><size>0.2 36.0 4.0</size></box></geometry>
+      </collision>
+      <visual name="wall_vis">
+        <geometry><box><size>0.2 36.0 4.0</size></box></geometry>
+        <material><ambient>0.6 0.6 0.65 1</ambient></material>
+      </visual>
+
+      </link>
+    </model>
+
+    <model name="stripe_0_-7.800000000000001">
+      <static>true</static>
+      <pose>0 -7.800000000000001 0.002 0 0 0</pose>
+      <link name="link">
+      <visual name="v"><geometry><box><size>40.0 0.15 0.004</size></box></geometry>
+        <material><ambient>0.95 0.85 0.1 1</ambient></material></visual>
+      </link>
+    </model>
+
+    <model name="stripe_0_-2.6000000000000005">
+      <static>true</static>
+      <pose>0 -2.6000000000000005 0.002 0 0 0</pose>
+      <link name="link">
+      <visual name="v"><geometry><box><size>40.0 0.15 0.004</size></box></geometry>
+        <material><ambient>0.95 0.85 0.1 1</ambient></material></visual>
+      </link>
+    </model>
+
+    <model name="stripe_0_2.5999999999999996">
+      <static>true</static>
+      <pose>0 2.5999999999999996 0.002 0 0 0</pose>
+      <link name="link">
+      <visual name="v"><geometry><box><size>40.0 0.15 0.004</size></box></geometry>
+        <material><ambient>0.95 0.85 0.1 1</ambient></material></visual>
+      </link>
+    </model>
+
+    <model name="stripe_0_7.800000000000001">
+      <static>true</static>
+      <pose>0 7.800000000000001 0.002 0 0 0</pose>
+      <link name="link">
+      <visual name="v"><geometry><box><size>40.0 0.15 0.004</size></box></geometry>
+        <material><ambient>0.95 0.85 0.1 1</ambient></material></visual>
+      </link>
+    </model>
+
+    <model name="rack_0_0_n">
+      <static>true</static>
+      <pose>-7.35 -7.300000000000001 0 0 0 0</pose>
+      <link name="link">
+      <visual name='leg_-0.92_-0.42'><pose>-0.92 -0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_0.92_-0.42'><pose>0.92 -0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_-0.92_0.42'><pose>-0.92 0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_0.92_0.42'><pose>0.92 0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <collision name='shelf_0'><pose>0 0 0.04 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_0'><pose>0 0 0.04 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_1'><pose>0 0 0.8400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_1'><pose>0 0 0.8400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_2'><pose>0 0 1.6400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_2'><pose>0 0 1.6400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_3'><pose>0 0 2.4400000000000004 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_3'><pose>0 0 2.4400000000000004 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      </link>
+    </model>
+
+    <model name="rack_0_0_s">
+      <static>true</static>
+      <pose>-7.35 -8.3 0 0 0 0</pose>
+      <link name="link">
+      <visual name='leg_-0.92_-0.42'><pose>-0.92 -0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_0.92_-0.42'><pose>0.92 -0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_-0.92_0.42'><pose>-0.92 0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_0.92_0.42'><pose>0.92 0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <collision name='shelf_0'><pose>0 0 0.04 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_0'><pose>0 0 0.04 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_1'><pose>0 0 0.8400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_1'><pose>0 0 0.8400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_2'><pose>0 0 1.6400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_2'><pose>0 0 1.6400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_3'><pose>0 0 2.4400000000000004 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_3'><pose>0 0 2.4400000000000004 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      </link>
+    </model>
+
+    <model name="rack_0_1_n">
+      <static>true</static>
+      <pose>-5.25 -7.300000000000001 0 0 0 0</pose>
+      <link name="link">
+      <visual name='leg_-0.92_-0.42'><pose>-0.92 -0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_0.92_-0.42'><pose>0.92 -0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_-0.92_0.42'><pose>-0.92 0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_0.92_0.42'><pose>0.92 0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <collision name='shelf_0'><pose>0 0 0.04 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_0'><pose>0 0 0.04 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_1'><pose>0 0 0.8400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_1'><pose>0 0 0.8400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_2'><pose>0 0 1.6400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_2'><pose>0 0 1.6400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_3'><pose>0 0 2.4400000000000004 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_3'><pose>0 0 2.4400000000000004 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      </link>
+    </model>
+
+    <model name="rack_0_1_s">
+      <static>true</static>
+      <pose>-5.25 -8.3 0 0 0 0</pose>
+      <link name="link">
+      <visual name='leg_-0.92_-0.42'><pose>-0.92 -0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_0.92_-0.42'><pose>0.92 -0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_-0.92_0.42'><pose>-0.92 0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_0.92_0.42'><pose>0.92 0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <collision name='shelf_0'><pose>0 0 0.04 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_0'><pose>0 0 0.04 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_1'><pose>0 0 0.8400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_1'><pose>0 0 0.8400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_2'><pose>0 0 1.6400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_2'><pose>0 0 1.6400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_3'><pose>0 0 2.4400000000000004 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_3'><pose>0 0 2.4400000000000004 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      </link>
+    </model>
+
+    <model name="rack_0_2_n">
+      <static>true</static>
+      <pose>-3.1499999999999995 -7.300000000000001 0 0 0 0</pose>
+      <link name="link">
+      <visual name='leg_-0.92_-0.42'><pose>-0.92 -0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_0.92_-0.42'><pose>0.92 -0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_-0.92_0.42'><pose>-0.92 0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_0.92_0.42'><pose>0.92 0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <collision name='shelf_0'><pose>0 0 0.04 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_0'><pose>0 0 0.04 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_1'><pose>0 0 0.8400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_1'><pose>0 0 0.8400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_2'><pose>0 0 1.6400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_2'><pose>0 0 1.6400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_3'><pose>0 0 2.4400000000000004 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_3'><pose>0 0 2.4400000000000004 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      </link>
+    </model>
+
+    <model name="rack_0_2_s">
+      <static>true</static>
+      <pose>-3.1499999999999995 -8.3 0 0 0 0</pose>
+      <link name="link">
+      <visual name='leg_-0.92_-0.42'><pose>-0.92 -0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_0.92_-0.42'><pose>0.92 -0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_-0.92_0.42'><pose>-0.92 0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_0.92_0.42'><pose>0.92 0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <collision name='shelf_0'><pose>0 0 0.04 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_0'><pose>0 0 0.04 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_1'><pose>0 0 0.8400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_1'><pose>0 0 0.8400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_2'><pose>0 0 1.6400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_2'><pose>0 0 1.6400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_3'><pose>0 0 2.4400000000000004 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_3'><pose>0 0 2.4400000000000004 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      </link>
+    </model>
+
+    <model name="rack_0_3_n">
+      <static>true</static>
+      <pose>-1.049999999999999 -7.300000000000001 0 0 0 0</pose>
+      <link name="link">
+      <visual name='leg_-0.92_-0.42'><pose>-0.92 -0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_0.92_-0.42'><pose>0.92 -0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_-0.92_0.42'><pose>-0.92 0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_0.92_0.42'><pose>0.92 0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <collision name='shelf_0'><pose>0 0 0.04 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_0'><pose>0 0 0.04 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_1'><pose>0 0 0.8400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_1'><pose>0 0 0.8400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_2'><pose>0 0 1.6400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_2'><pose>0 0 1.6400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_3'><pose>0 0 2.4400000000000004 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_3'><pose>0 0 2.4400000000000004 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      </link>
+    </model>
+
+    <model name="rack_0_3_s">
+      <static>true</static>
+      <pose>-1.049999999999999 -8.3 0 0 0 0</pose>
+      <link name="link">
+      <visual name='leg_-0.92_-0.42'><pose>-0.92 -0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_0.92_-0.42'><pose>0.92 -0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_-0.92_0.42'><pose>-0.92 0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_0.92_0.42'><pose>0.92 0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <collision name='shelf_0'><pose>0 0 0.04 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_0'><pose>0 0 0.04 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_1'><pose>0 0 0.8400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_1'><pose>0 0 0.8400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_2'><pose>0 0 1.6400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_2'><pose>0 0 1.6400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_3'><pose>0 0 2.4400000000000004 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_3'><pose>0 0 2.4400000000000004 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      </link>
+    </model>
+
+    <model name="rack_0_4_n">
+      <static>true</static>
+      <pose>1.0500000000000007 -7.300000000000001 0 0 0 0</pose>
+      <link name="link">
+      <visual name='leg_-0.92_-0.42'><pose>-0.92 -0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_0.92_-0.42'><pose>0.92 -0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_-0.92_0.42'><pose>-0.92 0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_0.92_0.42'><pose>0.92 0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <collision name='shelf_0'><pose>0 0 0.04 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_0'><pose>0 0 0.04 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_1'><pose>0 0 0.8400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_1'><pose>0 0 0.8400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_2'><pose>0 0 1.6400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_2'><pose>0 0 1.6400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_3'><pose>0 0 2.4400000000000004 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_3'><pose>0 0 2.4400000000000004 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      </link>
+    </model>
+
+    <model name="rack_0_4_s">
+      <static>true</static>
+      <pose>1.0500000000000007 -8.3 0 0 0 0</pose>
+      <link name="link">
+      <visual name='leg_-0.92_-0.42'><pose>-0.92 -0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_0.92_-0.42'><pose>0.92 -0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_-0.92_0.42'><pose>-0.92 0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_0.92_0.42'><pose>0.92 0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <collision name='shelf_0'><pose>0 0 0.04 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_0'><pose>0 0 0.04 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_1'><pose>0 0 0.8400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_1'><pose>0 0 0.8400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_2'><pose>0 0 1.6400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_2'><pose>0 0 1.6400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_3'><pose>0 0 2.4400000000000004 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_3'><pose>0 0 2.4400000000000004 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      </link>
+    </model>
+
+    <model name="rack_0_5_n">
+      <static>true</static>
+      <pose>3.1500000000000004 -7.300000000000001 0 0 0 0</pose>
+      <link name="link">
+      <visual name='leg_-0.92_-0.42'><pose>-0.92 -0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_0.92_-0.42'><pose>0.92 -0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_-0.92_0.42'><pose>-0.92 0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_0.92_0.42'><pose>0.92 0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <collision name='shelf_0'><pose>0 0 0.04 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_0'><pose>0 0 0.04 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_1'><pose>0 0 0.8400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_1'><pose>0 0 0.8400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_2'><pose>0 0 1.6400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_2'><pose>0 0 1.6400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_3'><pose>0 0 2.4400000000000004 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_3'><pose>0 0 2.4400000000000004 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      </link>
+    </model>
+
+    <model name="rack_0_5_s">
+      <static>true</static>
+      <pose>3.1500000000000004 -8.3 0 0 0 0</pose>
+      <link name="link">
+      <visual name='leg_-0.92_-0.42'><pose>-0.92 -0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_0.92_-0.42'><pose>0.92 -0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_-0.92_0.42'><pose>-0.92 0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_0.92_0.42'><pose>0.92 0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <collision name='shelf_0'><pose>0 0 0.04 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_0'><pose>0 0 0.04 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_1'><pose>0 0 0.8400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_1'><pose>0 0 0.8400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_2'><pose>0 0 1.6400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_2'><pose>0 0 1.6400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_3'><pose>0 0 2.4400000000000004 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_3'><pose>0 0 2.4400000000000004 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      </link>
+    </model>
+
+    <model name="rack_0_6_n">
+      <static>true</static>
+      <pose>5.250000000000002 -7.300000000000001 0 0 0 0</pose>
+      <link name="link">
+      <visual name='leg_-0.92_-0.42'><pose>-0.92 -0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_0.92_-0.42'><pose>0.92 -0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_-0.92_0.42'><pose>-0.92 0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_0.92_0.42'><pose>0.92 0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <collision name='shelf_0'><pose>0 0 0.04 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_0'><pose>0 0 0.04 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_1'><pose>0 0 0.8400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_1'><pose>0 0 0.8400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_2'><pose>0 0 1.6400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_2'><pose>0 0 1.6400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_3'><pose>0 0 2.4400000000000004 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_3'><pose>0 0 2.4400000000000004 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      </link>
+    </model>
+
+    <model name="rack_0_6_s">
+      <static>true</static>
+      <pose>5.250000000000002 -8.3 0 0 0 0</pose>
+      <link name="link">
+      <visual name='leg_-0.92_-0.42'><pose>-0.92 -0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_0.92_-0.42'><pose>0.92 -0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_-0.92_0.42'><pose>-0.92 0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_0.92_0.42'><pose>0.92 0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <collision name='shelf_0'><pose>0 0 0.04 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_0'><pose>0 0 0.04 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_1'><pose>0 0 0.8400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_1'><pose>0 0 0.8400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_2'><pose>0 0 1.6400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_2'><pose>0 0 1.6400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_3'><pose>0 0 2.4400000000000004 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_3'><pose>0 0 2.4400000000000004 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      </link>
+    </model>
+
+    <model name="rack_0_7_n">
+      <static>true</static>
+      <pose>7.350000000000001 -7.300000000000001 0 0 0 0</pose>
+      <link name="link">
+      <visual name='leg_-0.92_-0.42'><pose>-0.92 -0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_0.92_-0.42'><pose>0.92 -0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_-0.92_0.42'><pose>-0.92 0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_0.92_0.42'><pose>0.92 0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <collision name='shelf_0'><pose>0 0 0.04 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_0'><pose>0 0 0.04 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_1'><pose>0 0 0.8400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_1'><pose>0 0 0.8400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_2'><pose>0 0 1.6400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_2'><pose>0 0 1.6400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_3'><pose>0 0 2.4400000000000004 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_3'><pose>0 0 2.4400000000000004 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      </link>
+    </model>
+
+    <model name="rack_0_7_s">
+      <static>true</static>
+      <pose>7.350000000000001 -8.3 0 0 0 0</pose>
+      <link name="link">
+      <visual name='leg_-0.92_-0.42'><pose>-0.92 -0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_0.92_-0.42'><pose>0.92 -0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_-0.92_0.42'><pose>-0.92 0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_0.92_0.42'><pose>0.92 0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <collision name='shelf_0'><pose>0 0 0.04 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_0'><pose>0 0 0.04 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_1'><pose>0 0 0.8400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_1'><pose>0 0 0.8400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_2'><pose>0 0 1.6400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_2'><pose>0 0 1.6400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_3'><pose>0 0 2.4400000000000004 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_3'><pose>0 0 2.4400000000000004 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      </link>
+    </model>
+
+    <model name="rack_1_0_n">
+      <static>true</static>
+      <pose>-7.35 -2.1000000000000005 0 0 0 0</pose>
+      <link name="link">
+      <visual name='leg_-0.92_-0.42'><pose>-0.92 -0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_0.92_-0.42'><pose>0.92 -0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_-0.92_0.42'><pose>-0.92 0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_0.92_0.42'><pose>0.92 0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <collision name='shelf_0'><pose>0 0 0.04 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_0'><pose>0 0 0.04 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_1'><pose>0 0 0.8400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_1'><pose>0 0 0.8400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_2'><pose>0 0 1.6400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_2'><pose>0 0 1.6400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_3'><pose>0 0 2.4400000000000004 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_3'><pose>0 0 2.4400000000000004 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      </link>
+    </model>
+
+    <model name="rack_1_0_s">
+      <static>true</static>
+      <pose>-7.35 -3.1000000000000005 0 0 0 0</pose>
+      <link name="link">
+      <visual name='leg_-0.92_-0.42'><pose>-0.92 -0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_0.92_-0.42'><pose>0.92 -0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_-0.92_0.42'><pose>-0.92 0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_0.92_0.42'><pose>0.92 0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <collision name='shelf_0'><pose>0 0 0.04 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_0'><pose>0 0 0.04 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_1'><pose>0 0 0.8400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_1'><pose>0 0 0.8400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_2'><pose>0 0 1.6400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_2'><pose>0 0 1.6400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_3'><pose>0 0 2.4400000000000004 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_3'><pose>0 0 2.4400000000000004 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      </link>
+    </model>
+
+    <model name="rack_1_1_n">
+      <static>true</static>
+      <pose>-5.25 -2.1000000000000005 0 0 0 0</pose>
+      <link name="link">
+      <visual name='leg_-0.92_-0.42'><pose>-0.92 -0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_0.92_-0.42'><pose>0.92 -0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_-0.92_0.42'><pose>-0.92 0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_0.92_0.42'><pose>0.92 0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <collision name='shelf_0'><pose>0 0 0.04 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_0'><pose>0 0 0.04 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_1'><pose>0 0 0.8400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_1'><pose>0 0 0.8400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_2'><pose>0 0 1.6400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_2'><pose>0 0 1.6400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_3'><pose>0 0 2.4400000000000004 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_3'><pose>0 0 2.4400000000000004 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      </link>
+    </model>
+
+    <model name="rack_1_1_s">
+      <static>true</static>
+      <pose>-5.25 -3.1000000000000005 0 0 0 0</pose>
+      <link name="link">
+      <visual name='leg_-0.92_-0.42'><pose>-0.92 -0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_0.92_-0.42'><pose>0.92 -0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_-0.92_0.42'><pose>-0.92 0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_0.92_0.42'><pose>0.92 0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <collision name='shelf_0'><pose>0 0 0.04 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_0'><pose>0 0 0.04 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_1'><pose>0 0 0.8400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_1'><pose>0 0 0.8400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_2'><pose>0 0 1.6400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_2'><pose>0 0 1.6400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_3'><pose>0 0 2.4400000000000004 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_3'><pose>0 0 2.4400000000000004 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      </link>
+    </model>
+
+    <model name="rack_1_2_n">
+      <static>true</static>
+      <pose>-3.1499999999999995 -2.1000000000000005 0 0 0 0</pose>
+      <link name="link">
+      <visual name='leg_-0.92_-0.42'><pose>-0.92 -0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_0.92_-0.42'><pose>0.92 -0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_-0.92_0.42'><pose>-0.92 0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_0.92_0.42'><pose>0.92 0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <collision name='shelf_0'><pose>0 0 0.04 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_0'><pose>0 0 0.04 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_1'><pose>0 0 0.8400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_1'><pose>0 0 0.8400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_2'><pose>0 0 1.6400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_2'><pose>0 0 1.6400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_3'><pose>0 0 2.4400000000000004 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_3'><pose>0 0 2.4400000000000004 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      </link>
+    </model>
+
+    <model name="rack_1_2_s">
+      <static>true</static>
+      <pose>-3.1499999999999995 -3.1000000000000005 0 0 0 0</pose>
+      <link name="link">
+      <visual name='leg_-0.92_-0.42'><pose>-0.92 -0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_0.92_-0.42'><pose>0.92 -0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_-0.92_0.42'><pose>-0.92 0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_0.92_0.42'><pose>0.92 0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <collision name='shelf_0'><pose>0 0 0.04 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_0'><pose>0 0 0.04 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_1'><pose>0 0 0.8400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_1'><pose>0 0 0.8400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_2'><pose>0 0 1.6400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_2'><pose>0 0 1.6400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_3'><pose>0 0 2.4400000000000004 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_3'><pose>0 0 2.4400000000000004 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      </link>
+    </model>
+
+    <model name="rack_1_3_n">
+      <static>true</static>
+      <pose>-1.049999999999999 -2.1000000000000005 0 0 0 0</pose>
+      <link name="link">
+      <visual name='leg_-0.92_-0.42'><pose>-0.92 -0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_0.92_-0.42'><pose>0.92 -0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_-0.92_0.42'><pose>-0.92 0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_0.92_0.42'><pose>0.92 0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <collision name='shelf_0'><pose>0 0 0.04 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_0'><pose>0 0 0.04 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_1'><pose>0 0 0.8400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_1'><pose>0 0 0.8400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_2'><pose>0 0 1.6400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_2'><pose>0 0 1.6400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_3'><pose>0 0 2.4400000000000004 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_3'><pose>0 0 2.4400000000000004 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      </link>
+    </model>
+
+    <model name="rack_1_3_s">
+      <static>true</static>
+      <pose>-1.049999999999999 -3.1000000000000005 0 0 0 0</pose>
+      <link name="link">
+      <visual name='leg_-0.92_-0.42'><pose>-0.92 -0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_0.92_-0.42'><pose>0.92 -0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_-0.92_0.42'><pose>-0.92 0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_0.92_0.42'><pose>0.92 0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <collision name='shelf_0'><pose>0 0 0.04 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_0'><pose>0 0 0.04 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_1'><pose>0 0 0.8400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_1'><pose>0 0 0.8400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_2'><pose>0 0 1.6400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_2'><pose>0 0 1.6400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_3'><pose>0 0 2.4400000000000004 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_3'><pose>0 0 2.4400000000000004 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      </link>
+    </model>
+
+    <model name="rack_1_4_n">
+      <static>true</static>
+      <pose>1.0500000000000007 -2.1000000000000005 0 0 0 0</pose>
+      <link name="link">
+      <visual name='leg_-0.92_-0.42'><pose>-0.92 -0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_0.92_-0.42'><pose>0.92 -0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_-0.92_0.42'><pose>-0.92 0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_0.92_0.42'><pose>0.92 0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <collision name='shelf_0'><pose>0 0 0.04 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_0'><pose>0 0 0.04 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_1'><pose>0 0 0.8400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_1'><pose>0 0 0.8400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_2'><pose>0 0 1.6400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_2'><pose>0 0 1.6400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_3'><pose>0 0 2.4400000000000004 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_3'><pose>0 0 2.4400000000000004 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      </link>
+    </model>
+
+    <model name="rack_1_4_s">
+      <static>true</static>
+      <pose>1.0500000000000007 -3.1000000000000005 0 0 0 0</pose>
+      <link name="link">
+      <visual name='leg_-0.92_-0.42'><pose>-0.92 -0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_0.92_-0.42'><pose>0.92 -0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_-0.92_0.42'><pose>-0.92 0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_0.92_0.42'><pose>0.92 0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <collision name='shelf_0'><pose>0 0 0.04 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_0'><pose>0 0 0.04 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_1'><pose>0 0 0.8400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_1'><pose>0 0 0.8400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_2'><pose>0 0 1.6400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_2'><pose>0 0 1.6400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_3'><pose>0 0 2.4400000000000004 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_3'><pose>0 0 2.4400000000000004 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      </link>
+    </model>
+
+    <model name="rack_1_5_n">
+      <static>true</static>
+      <pose>3.1500000000000004 -2.1000000000000005 0 0 0 0</pose>
+      <link name="link">
+      <visual name='leg_-0.92_-0.42'><pose>-0.92 -0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_0.92_-0.42'><pose>0.92 -0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_-0.92_0.42'><pose>-0.92 0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_0.92_0.42'><pose>0.92 0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <collision name='shelf_0'><pose>0 0 0.04 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_0'><pose>0 0 0.04 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_1'><pose>0 0 0.8400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_1'><pose>0 0 0.8400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_2'><pose>0 0 1.6400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_2'><pose>0 0 1.6400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_3'><pose>0 0 2.4400000000000004 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_3'><pose>0 0 2.4400000000000004 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      </link>
+    </model>
+
+    <model name="rack_1_5_s">
+      <static>true</static>
+      <pose>3.1500000000000004 -3.1000000000000005 0 0 0 0</pose>
+      <link name="link">
+      <visual name='leg_-0.92_-0.42'><pose>-0.92 -0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_0.92_-0.42'><pose>0.92 -0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_-0.92_0.42'><pose>-0.92 0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_0.92_0.42'><pose>0.92 0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <collision name='shelf_0'><pose>0 0 0.04 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_0'><pose>0 0 0.04 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_1'><pose>0 0 0.8400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_1'><pose>0 0 0.8400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_2'><pose>0 0 1.6400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_2'><pose>0 0 1.6400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_3'><pose>0 0 2.4400000000000004 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_3'><pose>0 0 2.4400000000000004 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      </link>
+    </model>
+
+    <model name="rack_1_6_n">
+      <static>true</static>
+      <pose>5.250000000000002 -2.1000000000000005 0 0 0 0</pose>
+      <link name="link">
+      <visual name='leg_-0.92_-0.42'><pose>-0.92 -0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_0.92_-0.42'><pose>0.92 -0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_-0.92_0.42'><pose>-0.92 0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_0.92_0.42'><pose>0.92 0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <collision name='shelf_0'><pose>0 0 0.04 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_0'><pose>0 0 0.04 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_1'><pose>0 0 0.8400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_1'><pose>0 0 0.8400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_2'><pose>0 0 1.6400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_2'><pose>0 0 1.6400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_3'><pose>0 0 2.4400000000000004 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_3'><pose>0 0 2.4400000000000004 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      </link>
+    </model>
+
+    <model name="rack_1_6_s">
+      <static>true</static>
+      <pose>5.250000000000002 -3.1000000000000005 0 0 0 0</pose>
+      <link name="link">
+      <visual name='leg_-0.92_-0.42'><pose>-0.92 -0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_0.92_-0.42'><pose>0.92 -0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_-0.92_0.42'><pose>-0.92 0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_0.92_0.42'><pose>0.92 0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <collision name='shelf_0'><pose>0 0 0.04 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_0'><pose>0 0 0.04 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_1'><pose>0 0 0.8400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_1'><pose>0 0 0.8400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_2'><pose>0 0 1.6400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_2'><pose>0 0 1.6400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_3'><pose>0 0 2.4400000000000004 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_3'><pose>0 0 2.4400000000000004 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      </link>
+    </model>
+
+    <model name="rack_1_7_n">
+      <static>true</static>
+      <pose>7.350000000000001 -2.1000000000000005 0 0 0 0</pose>
+      <link name="link">
+      <visual name='leg_-0.92_-0.42'><pose>-0.92 -0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_0.92_-0.42'><pose>0.92 -0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_-0.92_0.42'><pose>-0.92 0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_0.92_0.42'><pose>0.92 0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <collision name='shelf_0'><pose>0 0 0.04 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_0'><pose>0 0 0.04 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_1'><pose>0 0 0.8400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_1'><pose>0 0 0.8400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_2'><pose>0 0 1.6400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_2'><pose>0 0 1.6400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_3'><pose>0 0 2.4400000000000004 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_3'><pose>0 0 2.4400000000000004 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      </link>
+    </model>
+
+    <model name="rack_1_7_s">
+      <static>true</static>
+      <pose>7.350000000000001 -3.1000000000000005 0 0 0 0</pose>
+      <link name="link">
+      <visual name='leg_-0.92_-0.42'><pose>-0.92 -0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_0.92_-0.42'><pose>0.92 -0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_-0.92_0.42'><pose>-0.92 0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_0.92_0.42'><pose>0.92 0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <collision name='shelf_0'><pose>0 0 0.04 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_0'><pose>0 0 0.04 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_1'><pose>0 0 0.8400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_1'><pose>0 0 0.8400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_2'><pose>0 0 1.6400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_2'><pose>0 0 1.6400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_3'><pose>0 0 2.4400000000000004 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_3'><pose>0 0 2.4400000000000004 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      </link>
+    </model>
+
+    <model name="rack_2_0_n">
+      <static>true</static>
+      <pose>-7.35 3.0999999999999996 0 0 0 0</pose>
+      <link name="link">
+      <visual name='leg_-0.92_-0.42'><pose>-0.92 -0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_0.92_-0.42'><pose>0.92 -0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_-0.92_0.42'><pose>-0.92 0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_0.92_0.42'><pose>0.92 0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <collision name='shelf_0'><pose>0 0 0.04 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_0'><pose>0 0 0.04 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_1'><pose>0 0 0.8400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_1'><pose>0 0 0.8400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_2'><pose>0 0 1.6400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_2'><pose>0 0 1.6400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_3'><pose>0 0 2.4400000000000004 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_3'><pose>0 0 2.4400000000000004 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      </link>
+    </model>
+
+    <model name="rack_2_0_s">
+      <static>true</static>
+      <pose>-7.35 2.0999999999999996 0 0 0 0</pose>
+      <link name="link">
+      <visual name='leg_-0.92_-0.42'><pose>-0.92 -0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_0.92_-0.42'><pose>0.92 -0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_-0.92_0.42'><pose>-0.92 0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_0.92_0.42'><pose>0.92 0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <collision name='shelf_0'><pose>0 0 0.04 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_0'><pose>0 0 0.04 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_1'><pose>0 0 0.8400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_1'><pose>0 0 0.8400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_2'><pose>0 0 1.6400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_2'><pose>0 0 1.6400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_3'><pose>0 0 2.4400000000000004 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_3'><pose>0 0 2.4400000000000004 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      </link>
+    </model>
+
+    <model name="rack_2_1_n">
+      <static>true</static>
+      <pose>-5.25 3.0999999999999996 0 0 0 0</pose>
+      <link name="link">
+      <visual name='leg_-0.92_-0.42'><pose>-0.92 -0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_0.92_-0.42'><pose>0.92 -0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_-0.92_0.42'><pose>-0.92 0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_0.92_0.42'><pose>0.92 0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <collision name='shelf_0'><pose>0 0 0.04 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_0'><pose>0 0 0.04 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_1'><pose>0 0 0.8400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_1'><pose>0 0 0.8400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_2'><pose>0 0 1.6400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_2'><pose>0 0 1.6400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_3'><pose>0 0 2.4400000000000004 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_3'><pose>0 0 2.4400000000000004 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      </link>
+    </model>
+
+    <model name="rack_2_1_s">
+      <static>true</static>
+      <pose>-5.25 2.0999999999999996 0 0 0 0</pose>
+      <link name="link">
+      <visual name='leg_-0.92_-0.42'><pose>-0.92 -0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_0.92_-0.42'><pose>0.92 -0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_-0.92_0.42'><pose>-0.92 0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_0.92_0.42'><pose>0.92 0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <collision name='shelf_0'><pose>0 0 0.04 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_0'><pose>0 0 0.04 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_1'><pose>0 0 0.8400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_1'><pose>0 0 0.8400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_2'><pose>0 0 1.6400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_2'><pose>0 0 1.6400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_3'><pose>0 0 2.4400000000000004 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_3'><pose>0 0 2.4400000000000004 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      </link>
+    </model>
+
+    <model name="rack_2_2_n">
+      <static>true</static>
+      <pose>-3.1499999999999995 3.0999999999999996 0 0 0 0</pose>
+      <link name="link">
+      <visual name='leg_-0.92_-0.42'><pose>-0.92 -0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_0.92_-0.42'><pose>0.92 -0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_-0.92_0.42'><pose>-0.92 0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_0.92_0.42'><pose>0.92 0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <collision name='shelf_0'><pose>0 0 0.04 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_0'><pose>0 0 0.04 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_1'><pose>0 0 0.8400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_1'><pose>0 0 0.8400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_2'><pose>0 0 1.6400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_2'><pose>0 0 1.6400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_3'><pose>0 0 2.4400000000000004 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_3'><pose>0 0 2.4400000000000004 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      </link>
+    </model>
+
+    <model name="rack_2_2_s">
+      <static>true</static>
+      <pose>-3.1499999999999995 2.0999999999999996 0 0 0 0</pose>
+      <link name="link">
+      <visual name='leg_-0.92_-0.42'><pose>-0.92 -0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_0.92_-0.42'><pose>0.92 -0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_-0.92_0.42'><pose>-0.92 0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_0.92_0.42'><pose>0.92 0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <collision name='shelf_0'><pose>0 0 0.04 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_0'><pose>0 0 0.04 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_1'><pose>0 0 0.8400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_1'><pose>0 0 0.8400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_2'><pose>0 0 1.6400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_2'><pose>0 0 1.6400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_3'><pose>0 0 2.4400000000000004 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_3'><pose>0 0 2.4400000000000004 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      </link>
+    </model>
+
+    <model name="rack_2_3_n">
+      <static>true</static>
+      <pose>-1.049999999999999 3.0999999999999996 0 0 0 0</pose>
+      <link name="link">
+      <visual name='leg_-0.92_-0.42'><pose>-0.92 -0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_0.92_-0.42'><pose>0.92 -0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_-0.92_0.42'><pose>-0.92 0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_0.92_0.42'><pose>0.92 0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <collision name='shelf_0'><pose>0 0 0.04 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_0'><pose>0 0 0.04 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_1'><pose>0 0 0.8400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_1'><pose>0 0 0.8400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_2'><pose>0 0 1.6400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_2'><pose>0 0 1.6400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_3'><pose>0 0 2.4400000000000004 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_3'><pose>0 0 2.4400000000000004 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      </link>
+    </model>
+
+    <model name="rack_2_3_s">
+      <static>true</static>
+      <pose>-1.049999999999999 2.0999999999999996 0 0 0 0</pose>
+      <link name="link">
+      <visual name='leg_-0.92_-0.42'><pose>-0.92 -0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_0.92_-0.42'><pose>0.92 -0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_-0.92_0.42'><pose>-0.92 0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_0.92_0.42'><pose>0.92 0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <collision name='shelf_0'><pose>0 0 0.04 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_0'><pose>0 0 0.04 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_1'><pose>0 0 0.8400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_1'><pose>0 0 0.8400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_2'><pose>0 0 1.6400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_2'><pose>0 0 1.6400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_3'><pose>0 0 2.4400000000000004 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_3'><pose>0 0 2.4400000000000004 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      </link>
+    </model>
+
+    <model name="rack_2_4_n">
+      <static>true</static>
+      <pose>1.0500000000000007 3.0999999999999996 0 0 0 0</pose>
+      <link name="link">
+      <visual name='leg_-0.92_-0.42'><pose>-0.92 -0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_0.92_-0.42'><pose>0.92 -0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_-0.92_0.42'><pose>-0.92 0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_0.92_0.42'><pose>0.92 0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <collision name='shelf_0'><pose>0 0 0.04 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_0'><pose>0 0 0.04 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_1'><pose>0 0 0.8400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_1'><pose>0 0 0.8400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_2'><pose>0 0 1.6400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_2'><pose>0 0 1.6400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_3'><pose>0 0 2.4400000000000004 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_3'><pose>0 0 2.4400000000000004 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      </link>
+    </model>
+
+    <model name="rack_2_4_s">
+      <static>true</static>
+      <pose>1.0500000000000007 2.0999999999999996 0 0 0 0</pose>
+      <link name="link">
+      <visual name='leg_-0.92_-0.42'><pose>-0.92 -0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_0.92_-0.42'><pose>0.92 -0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_-0.92_0.42'><pose>-0.92 0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_0.92_0.42'><pose>0.92 0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <collision name='shelf_0'><pose>0 0 0.04 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_0'><pose>0 0 0.04 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_1'><pose>0 0 0.8400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_1'><pose>0 0 0.8400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_2'><pose>0 0 1.6400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_2'><pose>0 0 1.6400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_3'><pose>0 0 2.4400000000000004 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_3'><pose>0 0 2.4400000000000004 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      </link>
+    </model>
+
+    <model name="rack_2_5_n">
+      <static>true</static>
+      <pose>3.1500000000000004 3.0999999999999996 0 0 0 0</pose>
+      <link name="link">
+      <visual name='leg_-0.92_-0.42'><pose>-0.92 -0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_0.92_-0.42'><pose>0.92 -0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_-0.92_0.42'><pose>-0.92 0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_0.92_0.42'><pose>0.92 0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <collision name='shelf_0'><pose>0 0 0.04 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_0'><pose>0 0 0.04 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_1'><pose>0 0 0.8400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_1'><pose>0 0 0.8400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_2'><pose>0 0 1.6400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_2'><pose>0 0 1.6400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_3'><pose>0 0 2.4400000000000004 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_3'><pose>0 0 2.4400000000000004 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      </link>
+    </model>
+
+    <model name="rack_2_5_s">
+      <static>true</static>
+      <pose>3.1500000000000004 2.0999999999999996 0 0 0 0</pose>
+      <link name="link">
+      <visual name='leg_-0.92_-0.42'><pose>-0.92 -0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_0.92_-0.42'><pose>0.92 -0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_-0.92_0.42'><pose>-0.92 0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_0.92_0.42'><pose>0.92 0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <collision name='shelf_0'><pose>0 0 0.04 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_0'><pose>0 0 0.04 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_1'><pose>0 0 0.8400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_1'><pose>0 0 0.8400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_2'><pose>0 0 1.6400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_2'><pose>0 0 1.6400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_3'><pose>0 0 2.4400000000000004 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_3'><pose>0 0 2.4400000000000004 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      </link>
+    </model>
+
+    <model name="rack_2_6_n">
+      <static>true</static>
+      <pose>5.250000000000002 3.0999999999999996 0 0 0 0</pose>
+      <link name="link">
+      <visual name='leg_-0.92_-0.42'><pose>-0.92 -0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_0.92_-0.42'><pose>0.92 -0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_-0.92_0.42'><pose>-0.92 0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_0.92_0.42'><pose>0.92 0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <collision name='shelf_0'><pose>0 0 0.04 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_0'><pose>0 0 0.04 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_1'><pose>0 0 0.8400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_1'><pose>0 0 0.8400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_2'><pose>0 0 1.6400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_2'><pose>0 0 1.6400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_3'><pose>0 0 2.4400000000000004 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_3'><pose>0 0 2.4400000000000004 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      </link>
+    </model>
+
+    <model name="rack_2_6_s">
+      <static>true</static>
+      <pose>5.250000000000002 2.0999999999999996 0 0 0 0</pose>
+      <link name="link">
+      <visual name='leg_-0.92_-0.42'><pose>-0.92 -0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_0.92_-0.42'><pose>0.92 -0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_-0.92_0.42'><pose>-0.92 0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_0.92_0.42'><pose>0.92 0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <collision name='shelf_0'><pose>0 0 0.04 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_0'><pose>0 0 0.04 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_1'><pose>0 0 0.8400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_1'><pose>0 0 0.8400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_2'><pose>0 0 1.6400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_2'><pose>0 0 1.6400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_3'><pose>0 0 2.4400000000000004 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_3'><pose>0 0 2.4400000000000004 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      </link>
+    </model>
+
+    <model name="rack_2_7_n">
+      <static>true</static>
+      <pose>7.350000000000001 3.0999999999999996 0 0 0 0</pose>
+      <link name="link">
+      <visual name='leg_-0.92_-0.42'><pose>-0.92 -0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_0.92_-0.42'><pose>0.92 -0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_-0.92_0.42'><pose>-0.92 0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_0.92_0.42'><pose>0.92 0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <collision name='shelf_0'><pose>0 0 0.04 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_0'><pose>0 0 0.04 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_1'><pose>0 0 0.8400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_1'><pose>0 0 0.8400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_2'><pose>0 0 1.6400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_2'><pose>0 0 1.6400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_3'><pose>0 0 2.4400000000000004 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_3'><pose>0 0 2.4400000000000004 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      </link>
+    </model>
+
+    <model name="rack_2_7_s">
+      <static>true</static>
+      <pose>7.350000000000001 2.0999999999999996 0 0 0 0</pose>
+      <link name="link">
+      <visual name='leg_-0.92_-0.42'><pose>-0.92 -0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_0.92_-0.42'><pose>0.92 -0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_-0.92_0.42'><pose>-0.92 0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_0.92_0.42'><pose>0.92 0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <collision name='shelf_0'><pose>0 0 0.04 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_0'><pose>0 0 0.04 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_1'><pose>0 0 0.8400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_1'><pose>0 0 0.8400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_2'><pose>0 0 1.6400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_2'><pose>0 0 1.6400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_3'><pose>0 0 2.4400000000000004 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_3'><pose>0 0 2.4400000000000004 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      </link>
+    </model>
+
+    <model name="rack_3_0_n">
+      <static>true</static>
+      <pose>-7.35 8.3 0 0 0 0</pose>
+      <link name="link">
+      <visual name='leg_-0.92_-0.42'><pose>-0.92 -0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_0.92_-0.42'><pose>0.92 -0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_-0.92_0.42'><pose>-0.92 0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_0.92_0.42'><pose>0.92 0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <collision name='shelf_0'><pose>0 0 0.04 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_0'><pose>0 0 0.04 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_1'><pose>0 0 0.8400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_1'><pose>0 0 0.8400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_2'><pose>0 0 1.6400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_2'><pose>0 0 1.6400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_3'><pose>0 0 2.4400000000000004 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_3'><pose>0 0 2.4400000000000004 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      </link>
+    </model>
+
+    <model name="rack_3_0_s">
+      <static>true</static>
+      <pose>-7.35 7.300000000000001 0 0 0 0</pose>
+      <link name="link">
+      <visual name='leg_-0.92_-0.42'><pose>-0.92 -0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_0.92_-0.42'><pose>0.92 -0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_-0.92_0.42'><pose>-0.92 0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_0.92_0.42'><pose>0.92 0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <collision name='shelf_0'><pose>0 0 0.04 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_0'><pose>0 0 0.04 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_1'><pose>0 0 0.8400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_1'><pose>0 0 0.8400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_2'><pose>0 0 1.6400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_2'><pose>0 0 1.6400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_3'><pose>0 0 2.4400000000000004 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_3'><pose>0 0 2.4400000000000004 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      </link>
+    </model>
+
+    <model name="rack_3_1_n">
+      <static>true</static>
+      <pose>-5.25 8.3 0 0 0 0</pose>
+      <link name="link">
+      <visual name='leg_-0.92_-0.42'><pose>-0.92 -0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_0.92_-0.42'><pose>0.92 -0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_-0.92_0.42'><pose>-0.92 0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_0.92_0.42'><pose>0.92 0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <collision name='shelf_0'><pose>0 0 0.04 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_0'><pose>0 0 0.04 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_1'><pose>0 0 0.8400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_1'><pose>0 0 0.8400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_2'><pose>0 0 1.6400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_2'><pose>0 0 1.6400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_3'><pose>0 0 2.4400000000000004 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_3'><pose>0 0 2.4400000000000004 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      </link>
+    </model>
+
+    <model name="rack_3_1_s">
+      <static>true</static>
+      <pose>-5.25 7.300000000000001 0 0 0 0</pose>
+      <link name="link">
+      <visual name='leg_-0.92_-0.42'><pose>-0.92 -0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_0.92_-0.42'><pose>0.92 -0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_-0.92_0.42'><pose>-0.92 0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_0.92_0.42'><pose>0.92 0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <collision name='shelf_0'><pose>0 0 0.04 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_0'><pose>0 0 0.04 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_1'><pose>0 0 0.8400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_1'><pose>0 0 0.8400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_2'><pose>0 0 1.6400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_2'><pose>0 0 1.6400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_3'><pose>0 0 2.4400000000000004 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_3'><pose>0 0 2.4400000000000004 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      </link>
+    </model>
+
+    <model name="rack_3_2_n">
+      <static>true</static>
+      <pose>-3.1499999999999995 8.3 0 0 0 0</pose>
+      <link name="link">
+      <visual name='leg_-0.92_-0.42'><pose>-0.92 -0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_0.92_-0.42'><pose>0.92 -0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_-0.92_0.42'><pose>-0.92 0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_0.92_0.42'><pose>0.92 0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <collision name='shelf_0'><pose>0 0 0.04 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_0'><pose>0 0 0.04 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_1'><pose>0 0 0.8400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_1'><pose>0 0 0.8400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_2'><pose>0 0 1.6400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_2'><pose>0 0 1.6400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_3'><pose>0 0 2.4400000000000004 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_3'><pose>0 0 2.4400000000000004 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      </link>
+    </model>
+
+    <model name="rack_3_2_s">
+      <static>true</static>
+      <pose>-3.1499999999999995 7.300000000000001 0 0 0 0</pose>
+      <link name="link">
+      <visual name='leg_-0.92_-0.42'><pose>-0.92 -0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_0.92_-0.42'><pose>0.92 -0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_-0.92_0.42'><pose>-0.92 0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_0.92_0.42'><pose>0.92 0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <collision name='shelf_0'><pose>0 0 0.04 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_0'><pose>0 0 0.04 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_1'><pose>0 0 0.8400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_1'><pose>0 0 0.8400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_2'><pose>0 0 1.6400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_2'><pose>0 0 1.6400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_3'><pose>0 0 2.4400000000000004 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_3'><pose>0 0 2.4400000000000004 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      </link>
+    </model>
+
+    <model name="rack_3_3_n">
+      <static>true</static>
+      <pose>-1.049999999999999 8.3 0 0 0 0</pose>
+      <link name="link">
+      <visual name='leg_-0.92_-0.42'><pose>-0.92 -0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_0.92_-0.42'><pose>0.92 -0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_-0.92_0.42'><pose>-0.92 0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_0.92_0.42'><pose>0.92 0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <collision name='shelf_0'><pose>0 0 0.04 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_0'><pose>0 0 0.04 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_1'><pose>0 0 0.8400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_1'><pose>0 0 0.8400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_2'><pose>0 0 1.6400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_2'><pose>0 0 1.6400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_3'><pose>0 0 2.4400000000000004 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_3'><pose>0 0 2.4400000000000004 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      </link>
+    </model>
+
+    <model name="rack_3_3_s">
+      <static>true</static>
+      <pose>-1.049999999999999 7.300000000000001 0 0 0 0</pose>
+      <link name="link">
+      <visual name='leg_-0.92_-0.42'><pose>-0.92 -0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_0.92_-0.42'><pose>0.92 -0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_-0.92_0.42'><pose>-0.92 0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_0.92_0.42'><pose>0.92 0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <collision name='shelf_0'><pose>0 0 0.04 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_0'><pose>0 0 0.04 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_1'><pose>0 0 0.8400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_1'><pose>0 0 0.8400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_2'><pose>0 0 1.6400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_2'><pose>0 0 1.6400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_3'><pose>0 0 2.4400000000000004 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_3'><pose>0 0 2.4400000000000004 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      </link>
+    </model>
+
+    <model name="rack_3_4_n">
+      <static>true</static>
+      <pose>1.0500000000000007 8.3 0 0 0 0</pose>
+      <link name="link">
+      <visual name='leg_-0.92_-0.42'><pose>-0.92 -0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_0.92_-0.42'><pose>0.92 -0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_-0.92_0.42'><pose>-0.92 0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_0.92_0.42'><pose>0.92 0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <collision name='shelf_0'><pose>0 0 0.04 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_0'><pose>0 0 0.04 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_1'><pose>0 0 0.8400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_1'><pose>0 0 0.8400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_2'><pose>0 0 1.6400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_2'><pose>0 0 1.6400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_3'><pose>0 0 2.4400000000000004 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_3'><pose>0 0 2.4400000000000004 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      </link>
+    </model>
+
+    <model name="rack_3_4_s">
+      <static>true</static>
+      <pose>1.0500000000000007 7.300000000000001 0 0 0 0</pose>
+      <link name="link">
+      <visual name='leg_-0.92_-0.42'><pose>-0.92 -0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_0.92_-0.42'><pose>0.92 -0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_-0.92_0.42'><pose>-0.92 0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_0.92_0.42'><pose>0.92 0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <collision name='shelf_0'><pose>0 0 0.04 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_0'><pose>0 0 0.04 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_1'><pose>0 0 0.8400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_1'><pose>0 0 0.8400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_2'><pose>0 0 1.6400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_2'><pose>0 0 1.6400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_3'><pose>0 0 2.4400000000000004 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_3'><pose>0 0 2.4400000000000004 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      </link>
+    </model>
+
+    <model name="rack_3_5_n">
+      <static>true</static>
+      <pose>3.1500000000000004 8.3 0 0 0 0</pose>
+      <link name="link">
+      <visual name='leg_-0.92_-0.42'><pose>-0.92 -0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_0.92_-0.42'><pose>0.92 -0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_-0.92_0.42'><pose>-0.92 0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_0.92_0.42'><pose>0.92 0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <collision name='shelf_0'><pose>0 0 0.04 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_0'><pose>0 0 0.04 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_1'><pose>0 0 0.8400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_1'><pose>0 0 0.8400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_2'><pose>0 0 1.6400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_2'><pose>0 0 1.6400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_3'><pose>0 0 2.4400000000000004 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_3'><pose>0 0 2.4400000000000004 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      </link>
+    </model>
+
+    <model name="rack_3_5_s">
+      <static>true</static>
+      <pose>3.1500000000000004 7.300000000000001 0 0 0 0</pose>
+      <link name="link">
+      <visual name='leg_-0.92_-0.42'><pose>-0.92 -0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_0.92_-0.42'><pose>0.92 -0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_-0.92_0.42'><pose>-0.92 0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_0.92_0.42'><pose>0.92 0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <collision name='shelf_0'><pose>0 0 0.04 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_0'><pose>0 0 0.04 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_1'><pose>0 0 0.8400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_1'><pose>0 0 0.8400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_2'><pose>0 0 1.6400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_2'><pose>0 0 1.6400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_3'><pose>0 0 2.4400000000000004 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_3'><pose>0 0 2.4400000000000004 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      </link>
+    </model>
+
+    <model name="rack_3_6_n">
+      <static>true</static>
+      <pose>5.250000000000002 8.3 0 0 0 0</pose>
+      <link name="link">
+      <visual name='leg_-0.92_-0.42'><pose>-0.92 -0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_0.92_-0.42'><pose>0.92 -0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_-0.92_0.42'><pose>-0.92 0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_0.92_0.42'><pose>0.92 0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <collision name='shelf_0'><pose>0 0 0.04 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_0'><pose>0 0 0.04 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_1'><pose>0 0 0.8400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_1'><pose>0 0 0.8400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_2'><pose>0 0 1.6400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_2'><pose>0 0 1.6400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_3'><pose>0 0 2.4400000000000004 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_3'><pose>0 0 2.4400000000000004 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      </link>
+    </model>
+
+    <model name="rack_3_6_s">
+      <static>true</static>
+      <pose>5.250000000000002 7.300000000000001 0 0 0 0</pose>
+      <link name="link">
+      <visual name='leg_-0.92_-0.42'><pose>-0.92 -0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_0.92_-0.42'><pose>0.92 -0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_-0.92_0.42'><pose>-0.92 0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_0.92_0.42'><pose>0.92 0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <collision name='shelf_0'><pose>0 0 0.04 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_0'><pose>0 0 0.04 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_1'><pose>0 0 0.8400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_1'><pose>0 0 0.8400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_2'><pose>0 0 1.6400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_2'><pose>0 0 1.6400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_3'><pose>0 0 2.4400000000000004 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_3'><pose>0 0 2.4400000000000004 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      </link>
+    </model>
+
+    <model name="rack_3_7_n">
+      <static>true</static>
+      <pose>7.350000000000001 8.3 0 0 0 0</pose>
+      <link name="link">
+      <visual name='leg_-0.92_-0.42'><pose>-0.92 -0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_0.92_-0.42'><pose>0.92 -0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_-0.92_0.42'><pose>-0.92 0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_0.92_0.42'><pose>0.92 0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <collision name='shelf_0'><pose>0 0 0.04 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_0'><pose>0 0 0.04 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_1'><pose>0 0 0.8400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_1'><pose>0 0 0.8400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_2'><pose>0 0 1.6400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_2'><pose>0 0 1.6400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_3'><pose>0 0 2.4400000000000004 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_3'><pose>0 0 2.4400000000000004 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      </link>
+    </model>
+
+    <model name="rack_3_7_s">
+      <static>true</static>
+      <pose>7.350000000000001 7.300000000000001 0 0 0 0</pose>
+      <link name="link">
+      <visual name='leg_-0.92_-0.42'><pose>-0.92 -0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_0.92_-0.42'><pose>0.92 -0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_-0.92_0.42'><pose>-0.92 0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <visual name='leg_0.92_0.42'><pose>0.92 0.42 1.6 0 0 0</pose><geometry><box><size>0.08 0.08 3.2</size></box></geometry><material><ambient>0.25 0.25 0.28 1</ambient></material></visual>
+      <collision name='shelf_0'><pose>0 0 0.04 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_0'><pose>0 0 0.04 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_1'><pose>0 0 0.8400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_1'><pose>0 0 0.8400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_2'><pose>0 0 1.6400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_2'><pose>0 0 1.6400000000000001 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      <collision name='shelf_3'><pose>0 0 2.4400000000000004 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry></collision>      <visual name='shelf_3'><pose>0 0 2.4400000000000004 0 0 0</pose><geometry><box><size>2.0 1.0 0.04</size></box></geometry><material><ambient>0.45 0.35 0.2 1</ambient></material></visual>
+      </link>
+    </model>
+
+    <model name="inv_0">
+      <static>false</static>
+      <pose>-7.699999999999999 -6.950000000000001 0.075 0 0 0</pose>
+      <link name="link">
+      <collision name="pallet_col">
+        <geometry><box><size>1.2 0.8 0.15</size></box></geometry>
+      </collision>
+      <visual name="pallet_vis">
+        <geometry><box><size>1.2 0.8 0.15</size></box></geometry>
+        <material><ambient>0.55 0.45 0.3 1</ambient></material>
+      </visual>
+
+      <visual name="box"><pose>0 0 0.25 0 0 0</pose>
+        <geometry><box><size>0.5 0.4 0.35</size></box></geometry>
+        <material><ambient>0.8 0.2 0.2 1</ambient></material>
+      </visual>
+      <collision name="box_col"><pose>0 0 0.25 0 0 0</pose>
+        <geometry><box><size>0.5 0.4 0.35</size></box></geometry>
+      </collision>
+      </link>
+    </model>
+
+    <model name="inv_1">
+      <static>false</static>
+      <pose>-7.0 -8.65 0.075 0 0 0</pose>
+      <link name="link">
+      <collision name="pallet_col">
+        <geometry><box><size>1.2 0.8 0.15</size></box></geometry>
+      </collision>
+      <visual name="pallet_vis">
+        <geometry><box><size>1.2 0.8 0.15</size></box></geometry>
+        <material><ambient>0.55 0.45 0.3 1</ambient></material>
+      </visual>
+
+      <visual name="box"><pose>0 0 0.25 0 0 0</pose>
+        <geometry><box><size>0.5 0.4 0.35</size></box></geometry>
+        <material><ambient>0.2 0.5 0.8 1</ambient></material>
+      </visual>
+      <collision name="box_col"><pose>0 0 0.25 0 0 0</pose>
+        <geometry><box><size>0.5 0.4 0.35</size></box></geometry>
+      </collision>
+      </link>
+    </model>
+
+    <model name="inv_2">
+      <static>false</static>
+      <pose>-5.6 -6.950000000000001 0.075 0 0 0</pose>
+      <link name="link">
+      <collision name="pallet_col">
+        <geometry><box><size>1.2 0.8 0.15</size></box></geometry>
+      </collision>
+      <visual name="pallet_vis">
+        <geometry><box><size>1.2 0.8 0.15</size></box></geometry>
+        <material><ambient>0.55 0.45 0.3 1</ambient></material>
+      </visual>
+
+      <visual name="box"><pose>0 0 0.25 0 0 0</pose>
+        <geometry><box><size>0.5 0.4 0.35</size></box></geometry>
+        <material><ambient>0.2 0.7 0.3 1</ambient></material>
+      </visual>
+      <collision name="box_col"><pose>0 0 0.25 0 0 0</pose>
+        <geometry><box><size>0.5 0.4 0.35</size></box></geometry>
+      </collision>
+      </link>
+    </model>
+
+    <model name="inv_3">
+      <static>false</static>
+      <pose>-4.9 -8.65 0.075 0 0 0</pose>
+      <link name="link">
+      <collision name="pallet_col">
+        <geometry><box><size>1.2 0.8 0.15</size></box></geometry>
+      </collision>
+      <visual name="pallet_vis">
+        <geometry><box><size>1.2 0.8 0.15</size></box></geometry>
+        <material><ambient>0.55 0.45 0.3 1</ambient></material>
+      </visual>
+
+      <visual name="box"><pose>0 0 0.25 0 0 0</pose>
+        <geometry><box><size>0.5 0.4 0.35</size></box></geometry>
+        <material><ambient>0.8 0.2 0.2 1</ambient></material>
+      </visual>
+      <collision name="box_col"><pose>0 0 0.25 0 0 0</pose>
+        <geometry><box><size>0.5 0.4 0.35</size></box></geometry>
+      </collision>
+      </link>
+    </model>
+
+    <model name="inv_4">
+      <static>false</static>
+      <pose>-3.4999999999999996 -6.950000000000001 0.075 0 0 0</pose>
+      <link name="link">
+      <collision name="pallet_col">
+        <geometry><box><size>1.2 0.8 0.15</size></box></geometry>
+      </collision>
+      <visual name="pallet_vis">
+        <geometry><box><size>1.2 0.8 0.15</size></box></geometry>
+        <material><ambient>0.55 0.45 0.3 1</ambient></material>
+      </visual>
+
+      <visual name="box"><pose>0 0 0.25 0 0 0</pose>
+        <geometry><box><size>0.5 0.4 0.35</size></box></geometry>
+        <material><ambient>0.2 0.5 0.8 1</ambient></material>
+      </visual>
+      <collision name="box_col"><pose>0 0 0.25 0 0 0</pose>
+        <geometry><box><size>0.5 0.4 0.35</size></box></geometry>
+      </collision>
+      </link>
+    </model>
+
+    <model name="inv_5">
+      <static>false</static>
+      <pose>-2.7999999999999994 -8.65 0.075 0 0 0</pose>
+      <link name="link">
+      <collision name="pallet_col">
+        <geometry><box><size>1.2 0.8 0.15</size></box></geometry>
+      </collision>
+      <visual name="pallet_vis">
+        <geometry><box><size>1.2 0.8 0.15</size></box></geometry>
+        <material><ambient>0.55 0.45 0.3 1</ambient></material>
+      </visual>
+
+      <visual name="box"><pose>0 0 0.25 0 0 0</pose>
+        <geometry><box><size>0.5 0.4 0.35</size></box></geometry>
+        <material><ambient>0.2 0.7 0.3 1</ambient></material>
+      </visual>
+      <collision name="box_col"><pose>0 0 0.25 0 0 0</pose>
+        <geometry><box><size>0.5 0.4 0.35</size></box></geometry>
+      </collision>
+      </link>
+    </model>
+
+    <model name="inv_6">
+      <static>false</static>
+      <pose>-1.399999999999999 -6.950000000000001 0.075 0 0 0</pose>
+      <link name="link">
+      <collision name="pallet_col">
+        <geometry><box><size>1.2 0.8 0.15</size></box></geometry>
+      </collision>
+      <visual name="pallet_vis">
+        <geometry><box><size>1.2 0.8 0.15</size></box></geometry>
+        <material><ambient>0.55 0.45 0.3 1</ambient></material>
+      </visual>
+
+      <visual name="box"><pose>0 0 0.25 0 0 0</pose>
+        <geometry><box><size>0.5 0.4 0.35</size></box></geometry>
+        <material><ambient>0.8 0.2 0.2 1</ambient></material>
+      </visual>
+      <collision name="box_col"><pose>0 0 0.25 0 0 0</pose>
+        <geometry><box><size>0.5 0.4 0.35</size></box></geometry>
+      </collision>
+      </link>
+    </model>
+
+    <model name="inv_7">
+      <static>false</static>
+      <pose>-0.699999999999999 -8.65 0.075 0 0 0</pose>
+      <link name="link">
+      <collision name="pallet_col">
+        <geometry><box><size>1.2 0.8 0.15</size></box></geometry>
+      </collision>
+      <visual name="pallet_vis">
+        <geometry><box><size>1.2 0.8 0.15</size></box></geometry>
+        <material><ambient>0.55 0.45 0.3 1</ambient></material>
+      </visual>
+
+      <visual name="box"><pose>0 0 0.25 0 0 0</pose>
+        <geometry><box><size>0.5 0.4 0.35</size></box></geometry>
+        <material><ambient>0.2 0.5 0.8 1</ambient></material>
+      </visual>
+      <collision name="box_col"><pose>0 0 0.25 0 0 0</pose>
+        <geometry><box><size>0.5 0.4 0.35</size></box></geometry>
+      </collision>
+      </link>
+    </model>
+
+    <model name="inv_8">
+      <static>false</static>
+      <pose>0.7000000000000007 -6.950000000000001 0.075 0 0 0</pose>
+      <link name="link">
+      <collision name="pallet_col">
+        <geometry><box><size>1.2 0.8 0.15</size></box></geometry>
+      </collision>
+      <visual name="pallet_vis">
+        <geometry><box><size>1.2 0.8 0.15</size></box></geometry>
+        <material><ambient>0.55 0.45 0.3 1</ambient></material>
+      </visual>
+
+      <visual name="box"><pose>0 0 0.25 0 0 0</pose>
+        <geometry><box><size>0.5 0.4 0.35</size></box></geometry>
+        <material><ambient>0.2 0.7 0.3 1</ambient></material>
+      </visual>
+      <collision name="box_col"><pose>0 0 0.25 0 0 0</pose>
+        <geometry><box><size>0.5 0.4 0.35</size></box></geometry>
+      </collision>
+      </link>
+    </model>
+
+    <model name="inv_9">
+      <static>false</static>
+      <pose>1.4000000000000008 -8.65 0.075 0 0 0</pose>
+      <link name="link">
+      <collision name="pallet_col">
+        <geometry><box><size>1.2 0.8 0.15</size></box></geometry>
+      </collision>
+      <visual name="pallet_vis">
+        <geometry><box><size>1.2 0.8 0.15</size></box></geometry>
+        <material><ambient>0.55 0.45 0.3 1</ambient></material>
+      </visual>
+
+      <visual name="box"><pose>0 0 0.25 0 0 0</pose>
+        <geometry><box><size>0.5 0.4 0.35</size></box></geometry>
+        <material><ambient>0.8 0.2 0.2 1</ambient></material>
+      </visual>
+      <collision name="box_col"><pose>0 0 0.25 0 0 0</pose>
+        <geometry><box><size>0.5 0.4 0.35</size></box></geometry>
+      </collision>
+      </link>
+    </model>
+
+    <model name="inv_10">
+      <static>false</static>
+      <pose>2.8000000000000003 -6.950000000000001 0.075 0 0 0</pose>
+      <link name="link">
+      <collision name="pallet_col">
+        <geometry><box><size>1.2 0.8 0.15</size></box></geometry>
+      </collision>
+      <visual name="pallet_vis">
+        <geometry><box><size>1.2 0.8 0.15</size></box></geometry>
+        <material><ambient>0.55 0.45 0.3 1</ambient></material>
+      </visual>
+
+      <visual name="box"><pose>0 0 0.25 0 0 0</pose>
+        <geometry><box><size>0.5 0.4 0.35</size></box></geometry>
+        <material><ambient>0.2 0.5 0.8 1</ambient></material>
+      </visual>
+      <collision name="box_col"><pose>0 0 0.25 0 0 0</pose>
+        <geometry><box><size>0.5 0.4 0.35</size></box></geometry>
+      </collision>
+      </link>
+    </model>
+
+    <model name="inv_11">
+      <static>false</static>
+      <pose>3.5000000000000004 -8.65 0.075 0 0 0</pose>
+      <link name="link">
+      <collision name="pallet_col">
+        <geometry><box><size>1.2 0.8 0.15</size></box></geometry>
+      </collision>
+      <visual name="pallet_vis">
+        <geometry><box><size>1.2 0.8 0.15</size></box></geometry>
+        <material><ambient>0.55 0.45 0.3 1</ambient></material>
+      </visual>
+
+      <visual name="box"><pose>0 0 0.25 0 0 0</pose>
+        <geometry><box><size>0.5 0.4 0.35</size></box></geometry>
+        <material><ambient>0.2 0.7 0.3 1</ambient></material>
+      </visual>
+      <collision name="box_col"><pose>0 0 0.25 0 0 0</pose>
+        <geometry><box><size>0.5 0.4 0.35</size></box></geometry>
+      </collision>
+      </link>
+    </model>
+
+    <model name="zone_dock_inbound">
+      <static>true</static>
+      <pose>-22.5 0 0.01 0 0 0</pose>
+      <link name="link">
+      <collision name="pad_col">
+        <geometry><box><size>3.0 3.0 0.02</size></box></geometry>
+      </collision>
+      <visual name="pad_vis">
+        <geometry><box><size>3.0 3.0 0.02</size></box></geometry>
+        <material><ambient>0.2 0.6 0.9 1</ambient></material>
+      </visual>
+
+      </link>
+    </model>
+
+    <model name="zone_staging_pick">
+      <static>true</static>
+      <pose>-20.0 -6 0.01 0 0 0</pose>
+      <link name="link">
+      <collision name="pad_col">
+        <geometry><box><size>4.0 4.0 0.02</size></box></geometry>
+      </collision>
+      <visual name="pad_vis">
+        <geometry><box><size>4.0 4.0 0.02</size></box></geometry>
+        <material><ambient>0.9 0.5 0.1 1</ambient></material>
+      </visual>
+
+      </link>
+    </model>
+
+    <model name="zone_staging_pack">
+      <static>true</static>
+      <pose>-20.0 6 0.01 0 0 0</pose>
+      <link name="link">
+      <collision name="pad_col">
+        <geometry><box><size>4.0 4.0 0.02</size></box></geometry>
+      </collision>
+      <visual name="pad_vis">
+        <geometry><box><size>4.0 4.0 0.02</size></box></geometry>
+        <material><ambient>0.9 0.3 0.5 1</ambient></material>
+      </visual>
+
+      </link>
+    </model>
+
+    <model name="zone_charge_01">
+      <static>true</static>
+      <pose>21.0 -15.0 0.01 0 0 0</pose>
+      <link name="link">
+      <collision name="pad_col">
+        <geometry><box><size>2.5 2.5 0.02</size></box></geometry>
+      </collision>
+      <visual name="pad_vis">
+        <geometry><box><size>2.5 2.5 0.02</size></box></geometry>
+        <material><ambient>0.3 0.9 0.4 1</ambient></material>
+      </visual>
+
+      </link>
+    </model>
+
+    <model name="zone_put_slot_a">
+      <static>true</static>
+      <pose>-20.0 -10.0 0.01 0 0 0</pose>
+      <link name="link">
+      <collision name="pad_col">
+        <geometry><box><size>2.5 2.5 0.02</size></box></geometry>
+      </collision>
+      <visual name="pad_vis">
+        <geometry><box><size>2.5 2.5 0.02</size></box></geometry>
+        <material><ambient>0.4 0.2 0.8 1</ambient></material>
+      </visual>
+
+      </link>
+    </model>
+
+    <model name="zone_put_slot_b">
+      <static>true</static>
+      <pose>-20.0 10.0 0.01 0 0 0</pose>
+      <link name="link">
+      <collision name="pad_col">
+        <geometry><box><size>2.5 2.5 0.02</size></box></geometry>
+      </collision>
+      <visual name="pad_vis">
+        <geometry><box><size>2.5 2.5 0.02</size></box></geometry>
+        <material><ambient>0.85 0.2 0.85 1</ambient></material>
+      </visual>
+
+      </link>
+    </model>
+
+    <model name="zone_put_slot_c">
+      <static>true</static>
+      <pose>-18.0 0.0 0.01 0 0 0</pose>
+      <link name="link">
+      <collision name="pad_col">
+        <geometry><box><size>2.5 2.5 0.02</size></box></geometry>
+      </collision>
+      <visual name="pad_vis">
+        <geometry><box><size>2.5 2.5 0.02</size></box></geometry>
+        <material><ambient>0.2 0.75 0.85 1</ambient></material>
+      </visual>
+
+      </link>
+    </model>
+
+        <model name="warehouse_amr">
+            <pose>-16.0 0.0 0.12 0 0 0</pose>
+            <link name="base_link">
+              <kinematic>true</kinematic>
+              <inertial>
+                <mass>80</mass>
+                <inertia>
+                  <ixx>2</ixx><iyy>3</iyy><izz>4</izz>
+                </inertia>
+              </inertial>
+              <collision name="base_col">
+                <geometry><box><size>0.9 0.65 0.25</size></box></geometry>
+              </collision>
+              <visual name="base_vis">
+                <geometry><box><size>0.9 0.65 0.25</size></box></geometry>
+                <material><ambient>0.15 0.15 0.18 1</ambient></material>
+              </visual>
+            </link>
+
+            <link name="left_wheel">
+              <pose>0 0.32 0 -1.5707 0 0</pose>
+              <visual name="vis">
+                <geometry><cylinder><radius>0.12</radius><length>0.08</length></cylinder></geometry>
+                <material><ambient>0.1 0.1 0.1 1</ambient></material>
+              </visual>
+            </link>
+            <link name="right_wheel">
+              <pose>0 -0.32 0 -1.5707 0 0</pose>
+              <visual name="vis">
+                <geometry><cylinder><radius>0.12</radius><length>0.08</length></cylinder></geometry>
+                <material><ambient>0.1 0.1 0.1 1</ambient></material>
+              </visual>
+            </link>
+
+            <joint name="left_wheel_joint" type="revolute">
+              <parent>base_link</parent>
+              <child>left_wheel</child>
+              <axis><xyz>0 1 0</xyz></axis>
+            </joint>
+            <joint name="right_wheel_joint" type="revolute">
+              <parent>base_link</parent>
+              <child>right_wheel</child>
+              <axis><xyz>0 1 0</xyz></axis>
+            </joint>
+
+            <link name="fork_link">
+              <pose>0.55 0 0.15 0 0 0</pose>
+              <collision name="fork_col">
+                <geometry><box><size>0.15 0.5 0.04</size></box></geometry>
+              </collision>
+              <visual name="fork_vis">
+                <geometry><box><size>0.15 0.5 0.04</size></box></geometry>
+                <material><ambient>0.7 0.7 0.75 1</ambient></material>
+              </visual>
+              <visual name="fork_mast">
+                <pose>-0.25 0 0.2 0 0 0</pose>
+                <geometry><box><size>0.08 0.08 0.4</size></box></geometry>
+                <material><ambient>0.5 0.5 0.55 1</ambient></material>
+              </visual>
+            </link>
+
+            <joint name="fork_lift" type="prismatic">
+              <parent>base_link</parent>
+              <child>fork_link</child>
+              <axis>
+                <xyz>0 0 1</xyz>
+                <limit>
+                  <lower>0</lower>
+                  <upper>0.35</upper>
+                </limit>
+              </axis>
+            </joint>
+          </model>
+    <gui fullscreen='0'>
+      <camera name='user_camera'>
+        <pose>-19.5 -5.0 4.0 0 0.4 0.9</pose>
+        <view_controller>orbit</view_controller>
+        <projection_type>perspective</projection_type>
+      </camera>
+    </gui>
+  </world>
+</sdf>
