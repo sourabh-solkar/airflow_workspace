@@ -1,5 +1,7 @@
 # Simulated warehouse (Gazebo Classic)
 
+**Architecture & concepts:** [docs/SYSTEM_OVERVIEW.md](../docs/SYSTEM_OVERVIEW.md)
+
 End-to-end **warehouse management** stack: start with this **digital twin**, then add robots (ROS), inventory/WMS logic, and **Airflow** to orchestrate orders.
 
 ## What you have now

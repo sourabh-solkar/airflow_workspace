@@ -1,6 +1,10 @@
 # Airflow workspace (clean layout)
 
-Concepts (why Airflow, when to use it, alternatives): **[AIRFLOW.md](AIRFLOW.md)**
+| Guide | Topic |
+|-------|--------|
+| **[docs/SYSTEM_OVERVIEW.md](docs/SYSTEM_OVERVIEW.md)** | Warehouse + Gazebo + Airflow — **full map & how pros do it** |
+| **[AIRFLOW.md](AIRFLOW.md)** | Why / when Airflow, alternatives |
+| **[sdf/WAREHOUSE.md](sdf/WAREHOUSE.md)** | Gazebo runbook |
 
 ## What’s in this folder
 
